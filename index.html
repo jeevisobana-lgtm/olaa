@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ola Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f5f5f5;
+}
+
+/* Header */
+.header {
+  position: relative;
+}
+
+.header img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.menu {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border-radius: 50%;
+  padding: 8px 12px;
+  font-size: 18px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: #fff;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  border-bottom: 3px solid black;
+  font-weight: bold;
+}
+
+/* Location Box */
+.location-box {
+  background: #fff;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+}
+
+.location input {
+  border: none;
+  outline: none;
+  font-size: 16px;
+  width: 100%;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.green { background: green; }
+.red { background: red; }
+
+.divider {
+  height: 1px;
+  background: #ddd;
+  margin: 15px 0;
+}
+
+/* Search Button */
+.search-btn {
+  width: calc(100% - 30px);
+  margin: 0 15px;
+  padding: 15px;
+  background: black;
+  color: #00c853;
+  font-size: 18px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Promo Card */
+.promo {
+  background: #eaf3d8;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.promo h2 {
+  margin: 0 0 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+  <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c" alt="Banner">
+  <div class="logo">OLA</div>
+  <div class="menu">☰</div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="active">Daily</button>
+  <button>Rental</button>
+  <button>Outstation</button>
+</div>
+
+<!-- Location Inputs -->
+<div class="location-box">
+  <div class="location">
+    <span class="dot green"></span>
+    <input type="text" value="Current Location">
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="location">
+    <span class="dot red"></span>
+    <input type="text" placeholder="Enter Location">
+  </div>
+</div>
+
+<!-- Search Button -->
+<button class="search-btn">SEARCH OLA CABS</button>
+
+<!-- Promo -->
+<div class="promo">
+  <h2>Introducing the all-new S1X+</h2>
+  <p>Check the all new design, gorgeous from every angle</p>
+</div>
+
+<script>
+const tabs = document.querySelectorAll(".tabs button");
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+  });
+});
+</script>
+
+</body>
+</html>
